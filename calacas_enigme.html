@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            margin-top: 50px;
+        }
+
+        img {
+            width: 350px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        input, button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+        }
+
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="calacas_enigme.png" alt="Exemple d'image">
+        <br>
+        <input type="text" id="wordInput" placeholder="Entrez votre réponse">
+        <button onclick="validateWord()">Valider</button>
+        <p id="message" class="error"></p>
+    </div>
+
+    <script>
+        function validateWord() {
+            const validWord = "CALACAS"; // Remplacez par le mot valide souhaité
+            const input = document.getElementById("wordInput").value.trim();
+            const message = document.getElementById("message");
+
+            if (input.toUpperCase() === validWord) {
+                // Redirection vers une autre page si le mot est valide
+                window.location.href = "calacas_rep.html";
+            } else {
+                // Afficher un message d'erreur si le mot n'est pas valide
+                message.textContent = "Note les lettres sur lesquelles tu tombe après chaque déplacement. Démarre à la lettre C. Le mot contient donc 7 lettres : C _ _ _ _ _ S";
+            }
+        }
+    </script>
+</body>
+</html>
